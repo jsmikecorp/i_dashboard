@@ -18,11 +18,11 @@
   "directory": {
     "source_file": "코드용_임직원연락처_20260106.xlsx",
     "primary_sheet": "영업본부 (2)",
-    "sales_total_employees": 55,
+    "sales_total_employees": 52,
     "sales_departments": [
       {
         "department": "법인영업1팀",
-        "headcount": 8
+        "headcount": 6
       },
       {
         "department": "법인영업2팀",
@@ -41,11 +41,11 @@
         "headcount": 6
       },
       {
-        "department": "채널영업팀",
-        "headcount": 5
+        "department": "영업기획팀",
+        "headcount": 4
       },
       {
-        "department": "영업기획팀",
+        "department": "채널영업팀",
         "headcount": 4
       },
       {
@@ -77,14 +77,6 @@
       {
         "name": "한상윤",
         "department": "대구지사"
-      },
-      {
-        "name": "김남훈",
-        "department": "법인영업1팀"
-      },
-      {
-        "name": "김상현",
-        "department": "법인영업1팀"
       },
       {
         "name": "김영진",
@@ -240,10 +232,6 @@
       },
       {
         "name": "김건태",
-        "department": "채널영업팀"
-      },
-      {
-        "name": "김경원",
         "department": "채널영업팀"
       },
       {
