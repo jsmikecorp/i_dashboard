@@ -1,0 +1,18 @@
+[Unit]
+Description=EV Charger Site Survey Web Dashboard (Daily 08:00 KST Auto-Refresh)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/ev-survey-dashboard
+Environment="TZ=Asia/Seoul"
+Environment="PORT=8080"
+# 외부 서버 배포 시 아래 환경변수 중 하나를 설정하세요:
+# Environment="GOOGLE_SERVICE_ACCOUNT_JSON=/path/to/service-account.json"
+# Environment="GOOGLE_SHEET_CSV_URL=https://docs.google.com/spreadsheets/d/1kxMS1_UzlhUXqFpGwjqpTnQt9tbEn0eR9BaUmDelfVo/export?format=csv&gid=0"
+ExecStart=/usr/bin/python3 /path/to/ev-survey-dashboard/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

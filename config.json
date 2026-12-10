@@ -1,0 +1,16 @@
+{
+  "spreadsheet_id": "1kxMS1_UzlhUXqFpGwjqpTnQt9tbEn0eR9BaUmDelfVo",
+  "spreadsheet_title": "20261130_전기차충전기_현장조사_DB",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1kxMS1_UzlhUXqFpGwjqpTnQt9tbEn0eR9BaUmDelfVo/edit",
+  "sheet_name": "단지",
+  "sheet_range": "단지!A1:AI5000",
+  "employee_xlsx_path": "data/코드용_임직원연락처_20260106.xlsx",
+  "employee_json_path": "data/employee-departments.json",
+  "output_json_path": "docs/data/dashboard-data.json",
+  "sync_log_path": "data/sync.log",
+  "timezone": "Asia/Seoul",
+  "refresh_hour": 8,
+  "refresh_minute": 0,
+  "server_host": "0.0.0.0",
+  "server_port": 8080
+}

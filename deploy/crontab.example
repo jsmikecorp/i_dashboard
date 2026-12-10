@@ -1,0 +1,4 @@
+# 매일 오전 08:00 정각 (KST) 자동 갱신 크론탭 예시
+# 적용 방법: crontab -e 에 아래 2줄 추가
+CRON_TZ=Asia/Seoul
+0 8 * * * cd /path/to/ev-survey-dashboard && /usr/bin/python3 sync_data.py >> data/cron.log 2>&1

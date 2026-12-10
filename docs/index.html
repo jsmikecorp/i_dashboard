@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>전기차충전기 현장조사 · 팀별 현황 대시보드</title>
+  <meta name="description" content="팀장용 전기차충전기 현장조사 그래픽 대시보드 — 팀·직원별 일자 등록 현황 및 방문 아파트 조회 (매일 오전 08:00 KST 자동 갱신)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a84ff'/%3E%3Cpath d='M18 5L8 18h7l-1 9 10-13h-7l1-9z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="ios-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1>전기차충전기 현장조사 현황</h1>
+          <div class="sub-line tabular">
+            <span id="last-sync-text">업데이트 불러오는 중...</span>
+            <span>·</span>
+            <span class="green-text">매일 오전 08:00 정각 자동 갱신</span>
+            <span id="countdown" class="blue-text">(--:--:-- 남음)</span>
+          </div>
+        </div>
+        <div class="header-btns">
+          <a id="source-link" href="https://docs.google.com/spreadsheets/d/1kxMS1_UzlhUXqFpGwjqpTnQt9tbEn0eR9BaUmDelfVo/edit" target="_blank" rel="noopener noreferrer" class="chip chip-sm">원본 DB ↗</a>
+          <button type="button" id="btn-refresh" class="chip chip-sm hidden">지금 갱신</button>
+          <button type="button" id="btn-csv" class="chip chip-sm">CSV 저장</button>
+        </div>
+      </div>
+
+      <!-- Row 1: Team (Department) Selector Chips -->
+      <div class="chips-row" id="team-chips" role="tablist" aria-label="소속 팀 선택"></div>
+
+      <!-- Row 2: Period & Filter Option Chips -->
+      <div class="chips-row chips-row-sub">
+        <button type="button" class="chip chip-mini period-chip on" data-period="all">전체 기간</button>
+        <button type="button" class="chip chip-mini period-chip" data-period="7d">최근 7일</button>
+        <button type="button" class="chip chip-mini period-chip" data-period="3d">최근 3일</button>
+        <button type="button" class="chip chip-mini period-chip" data-period="latest">최근 조사일</button>
+        <span class="chip-divider"></span>
+        <button type="button" id="chip-dedupe" class="chip chip-mini chip-sub">고유 단지만 (중복 제거)</button>
+        <button type="button" id="chip-notest" class="chip chip-mini chip-sub on">테스트 제외</button>
+        <button type="button" id="chip-zero" class="chip chip-mini chip-sub">미등록 팀원 포함</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Summary Card + Daily Registration Bar Graph -->
+    <section class="ios-card hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker" id="hero-team-label">전체 팀</div>
+          <div class="hero-metrics">
+            <b id="hero-count" class="hero-num tabular">-건</b>
+            <span id="hero-unique" class="hero-unique tabular">고유 -개 아파트</span>
+          </div>
+          <div id="hero-caption" class="hero-caption">소속별·직원별 현장조사 등록 현황</div>
+        </div>
+
+        <div class="hero-rings">
+          <div class="ring-stat">
+            <div id="ring-author" class="ring-box"></div>
+            <div>
+              <div class="ring-label">등록 직원</div>
+              <div id="stat-author" class="ring-val tabular">-명</div>
+            </div>
+          </div>
+          <span class="ring-sep"></span>
+          <div class="ring-stat">
+            <div id="ring-dept" class="ring-box"></div>
+            <div>
+              <div class="ring-label" id="stat-second-label">참여 소속</div>
+              <div id="stat-dept" class="ring-val tabular">-개</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-chart-wrap">
+        <div class="hero-chart-head">
+          <span>일자별 등록 추이 <span class="muted-hint">(막대 클릭 시 해당 일자만 보기)</span></span>
+          <div class="legend-inline">
+            <span><i class="dot-blue"></i>일별 등록</span>
+            <span><i class="line-green"></i>누적 추세</span>
+            <button type="button" id="btn-clear-date" class="inline-clear hidden">일자 해제</button>
+          </div>
+        </div>
+        <div id="hero-chart" class="chart-scroll"></div>
+      </div>
+    </section>
+
+    <!-- Activity Heatmap: When x Who (언제, 누가 몇 개나 등록했는지 한눈에!) -->
+    <section class="ios-card heatmap-card">
+      <div class="section-head">
+        <div>
+          <h2>직원 × 일자별 등록 현황 그래프</h2>
+          <p class="col-sub">언제, 누가 몇 건을 등록했는지 한눈에 확인하고, 직원을 클릭하면 다녀온 아파트가 아래에 표시됩니다.</p>
+        </div>
+        <div class="heat-legend">
+          <span>0</span>
+          <i class="hl-0"></i>
+          <i class="hl-1"></i>
+          <i class="hl-2"></i>
+          <i class="hl-3"></i>
+          <i class="hl-4"></i>
+          <span>많음</span>
+        </div>
+      </div>
+      <div id="heatmap-wrap" class="heatmap-scroll"></div>
+    </section>
+
+    <!-- Main Drill-Down Area: Left = Employee Graphic Cards, Right = Selected Employee's Visited Apartments -->
+    <div class="dashboard-grid" id="drilldown-section">
+      <section class="col-left">
+        <div class="col-head">
+          <div>
+            <h2 id="emp-col-title">직원별 등록 실적</h2>
+            <p class="col-sub">직원을 클릭하면 다녀온 아파트를 확인합니다.</p>
+          </div>
+          <span id="left-count-label" class="muted-meta tabular"></span>
+        </div>
+        <div id="emp-cards" class="stack-md"></div>
+      </section>
+
+      <section class="col-right sticky-panel" id="visited-panel">
+        <div class="ios-card visited-shell">
+          <div class="visited-head">
+            <div class="visited-head-top">
+              <div>
+                <div class="visited-kicker" id="visited-kicker">선택 팀 전체</div>
+                <h2 id="visited-title">다녀온 아파트 목록</h2>
+              </div>
+              <button type="button" id="btn-clear-emp" class="chip chip-sm hidden">전체 직원 보기</button>
+            </div>
+
+            <!-- Mini Bar Chart for Selected Employee (appears when employee is clicked) -->
+            <div id="emp-mini-chart-box" class="emp-mini-chart-box hidden">
+              <div class="mini-chart-label" id="emp-mini-label">일자별 방문 등록</div>
+              <div id="emp-mini-chart"></div>
+            </div>
+
+            <div class="visited-search-row">
+              <input type="search" id="search-input" class="search-pill" placeholder="아파트명, 주소, 작성자 검색..." autocomplete="off" />
+              <span id="visited-count-badge" class="count-pill tabular">0건</span>
+            </div>
+          </div>
+
+          <div id="apt-timeline" class="visited-list stack-md"></div>
+          <div id="list-footer" class="list-footer tabular"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer tabular">
+      매일 오전 08:00 정각 자동 갱신 (Asia/Seoul) · 소속 매칭: 코드용_임직원연락처_20260106.xlsx (영업본부 (2))
+    </footer>
+  </main>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+
+  <div id="modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="ios-card modal-card">
+      <div class="modal-head">
+        <div>
+          <div id="m-dept" class="modal-kicker"></div>
+          <h3 id="m-title"></h3>
+        </div>
+        <button type="button" id="m-close" class="modal-close" aria-label="닫기">&times;</button>
+      </div>
+      <div id="m-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

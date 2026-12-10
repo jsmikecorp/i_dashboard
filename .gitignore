@@ -1,0 +1,14 @@
+# Sensitive / raw files (never commit personal phone numbers or credentials)
+*.xlsx
+*.xls
+*.pem
+*.env
+.env*
+*service-account*.json
+data/sync.log
+data/cron.log
+
+# Python caches
+__pycache__/
+*.pyc
+.DS_Store

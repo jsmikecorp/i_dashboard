@@ -1,0 +1,45 @@
+name: Daily 08:00 KST Survey Dashboard Refresh
+
+on:
+  schedule:
+    # UTC 23:00 = 매일 오전 08:00 정각 (KST / Asia/Seoul, 서머타임 없음)
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync Google Sheets DB & Department Mapping
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_CSV_URL: ${{ secrets.GOOGLE_SHEET_CSV_URL }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ] && [ -z "$GOOGLE_SHEET_CSV_URL" ]; then
+            echo "::notice::GOOGLE_SERVICE_ACCOUNT_JSON 또는 GOOGLE_SHEET_CSV_URL 시크릿이 아직 등록되지 않아 동기화를 건너뜁니다. README.md 안내에 따라 시크릿을 등록하면 매일 오전 8시(KST) 자동 갱신이 활성화됩니다."
+            exit 0
+          fi
+          python3 sync_data.py
+
+      - name: Commit & Push Updated Dashboard Data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet docs/data/dashboard-data.json; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git add docs/data/dashboard-data.json
+          git commit -m "chore: daily 08:00 KST survey data sync"
+          git push
