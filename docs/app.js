@@ -7,7 +7,7 @@
     selectedAuthor: "",    // "" = 팀 내 전체 직원
     selectedDate: "",      // "" = 기간 내 전체 일자
     period: "all",         // all | 7d | 3d | latest
-    dedupe: false,
+    dedupe: true,
     excludeTest: true,
     showZeroMembers: false,
     search: "",
