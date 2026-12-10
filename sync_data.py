@@ -286,6 +286,11 @@ def fetch_sheet_rows(cfg: dict[str, Any]) -> tuple[list[list[str]], str]:
     spreadsheet_id = os.environ.get("SPREADSHEET_ID", cfg["spreadsheet_id"])
     sheet_range = os.environ.get("SHEET_RANGE", cfg["sheet_range"])
 
+    csv_file = os.environ.get("GOOGLE_SHEET_CSV_FILE")
+    if csv_file:
+        text = Path(csv_file).read_text(encoding="utf-8-sig")
+        return list(csv.reader(io.StringIO(text))), "csv_file"
+
     sa_env = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON") or os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
     csv_env = os.environ.get("GOOGLE_SHEET_CSV_URL")
 
