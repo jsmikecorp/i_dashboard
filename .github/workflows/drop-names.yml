@@ -1,0 +1,40 @@
+name: drop-names
+on:
+  push:
+    paths:
+      - .github/workflows/drop-names.yml
+permissions:
+  contents: write
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove names
+        run: |
+          python3 - << 'PY'
+          import json
+          from pathlib import Path
+          drop = {("김남훈", "법인영업1팀"), ("김상현", "법인영업1팀"), ("김경원", "채널영업팀")}
+          p = Path("docs/data/dashboard-data.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          roster = [r for r in d["directory"]["sales_roster"] if (r["name"], r["department"]) not in drop]
+          d["directory"]["sales_roster"] = roster
+          d["directory"]["sales_total_employees"] = len(roster)
+          counts = {}
+          for r in roster:
+              counts[r["department"]] = counts.get(r["department"], 0) + 1
+          d["directory"]["sales_departments"] = [
+              {"department": dept, "headcount": n}
+              for dept, n in sorted(counts.items(), key=lambda x: (-x[1], x[0]))
+          ]
+          p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("roster", len(roster))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/dashboard-data.json
+          git commit -m "Remove 김남훈, 김상현, 김경원 from the dashboard roster" || exit 0
+          git push
