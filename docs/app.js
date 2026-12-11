@@ -737,8 +737,8 @@
   $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) $("modal").classList.add("hidden"); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("modal").classList.add("hidden"); });
 
-  const GATE_KEY = "evdash_gate_ok";
   const GATE_HASH = "72a1ec711c86e23781eaf1a79935c5b0a50cde14e68e2a6138667de8160fc1cc";
+  let dashStarted = false;
 
   async function sha256(text) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -746,6 +746,8 @@
   }
 
   function startDash() {
+    if (dashStarted) return;
+    dashStarted = true;
     document.body.classList.remove("gate-on");
     $("gate").hidden = true;
     updateCountdown();
@@ -762,7 +764,6 @@
       $("gate-pw").select();
       return;
     }
-    localStorage.setItem(GATE_KEY, "1");
     $("gate-pw").value = "";
     msg.textContent = "";
     startDash();
@@ -770,15 +771,9 @@
 
   $("gate-go").addEventListener("click", tryGate);
   $("gate-pw").addEventListener("keydown", (e) => { if (e.key === "Enter") tryGate(); });
-  $("btn-lock").addEventListener("click", () => {
-    localStorage.removeItem(GATE_KEY);
-    location.reload();
-  });
+  $("btn-lock").addEventListener("click", () => location.reload());
 
-  if (localStorage.getItem(GATE_KEY) === "1") startDash();
-  else {
-    document.body.classList.add("gate-on");
-    $("gate").hidden = false;
-    $("gate-pw").focus();
-  }
+  document.body.classList.add("gate-on");
+  $("gate").hidden = false;
+  $("gate-pw").focus();
 })();
