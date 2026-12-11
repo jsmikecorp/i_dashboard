@@ -737,7 +737,7 @@
   $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) $("modal").classList.add("hidden"); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("modal").classList.add("hidden"); });
 
-  const GATE_HASH = "72a1ec711c86e23781eaf1a79935c5b0a50cde14e68e2a6138667de8160fc1cc";
+  const GATE_HASH = "c54fa977f03a4bac80f18a0eea8ebe0faa4931fe9eb59fc69edad6621bed5398";
   let dashStarted = false;
 
   async function sha256(text) {
