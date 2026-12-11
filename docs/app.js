@@ -737,7 +737,48 @@
   $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) $("modal").classList.add("hidden"); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("modal").classList.add("hidden"); });
 
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-  loadData();
+  const GATE_KEY = "evdash_gate_ok";
+  const GATE_HASH = "72a1ec711c86e23781eaf1a79935c5b0a50cde14e68e2a6138667de8160fc1cc";
+
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function startDash() {
+    document.body.classList.remove("gate-on");
+    $("gate").hidden = true;
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    loadData();
+  }
+
+  async function tryGate() {
+    const pw = $("gate-pw").value.trim();
+    const msg = $("gate-msg");
+    if (!pw) { msg.textContent = "비밀번호를 입력하세요."; return; }
+    if (await sha256(pw) !== GATE_HASH) {
+      msg.textContent = "비밀번호가 맞지 않습니다.";
+      $("gate-pw").select();
+      return;
+    }
+    localStorage.setItem(GATE_KEY, "1");
+    $("gate-pw").value = "";
+    msg.textContent = "";
+    startDash();
+  }
+
+  $("gate-go").addEventListener("click", tryGate);
+  $("gate-pw").addEventListener("keydown", (e) => { if (e.key === "Enter") tryGate(); });
+  $("btn-lock").addEventListener("click", () => {
+    localStorage.removeItem(GATE_KEY);
+    location.reload();
+  });
+
+  if (localStorage.getItem(GATE_KEY) === "1") startDash();
+  else {
+    document.body.classList.add("gate-on");
+    $("gate").hidden = false;
+    $("gate-pw").focus();
+  }
 })();
