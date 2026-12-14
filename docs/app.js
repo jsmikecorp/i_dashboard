@@ -66,7 +66,7 @@
   async function loadData() {
     try {
       let resp = await fetch("/api/data", { cache: "no-store" });
-      if (!resp.ok) resp = await fetch("data/dashboard-data.json", { cache: "no-store" });
+      if (!resp.ok) resp = await fetch("data/dashboard-data.json?v=20261214-ui", { cache: "no-store" });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.payload = await resp.json();
       const meta = state.payload.meta || {};
@@ -157,6 +157,34 @@
         renderAll();
       });
     });
+    const activeChip = $("team-chips").querySelector(".team-chip.on");
+    if (activeChip) {
+      const row = $("team-chips");
+      const left = activeChip.offsetLeft;
+      const right = left + activeChip.offsetWidth;
+      if (left < row.scrollLeft + 4) row.scrollLeft = Math.max(0, left - 8);
+      else if (right > row.scrollLeft + row.clientWidth - 4) row.scrollLeft = right - row.clientWidth + 8;
+    }
+    requestAnimationFrame(syncTeamNav);
+  }
+
+  function syncTeamNav() {
+    const row = $("team-chips");
+    const prev = $("team-prev");
+    const next = $("team-next");
+    if (!row || !prev || !next) return;
+    const max = row.scrollWidth - row.clientWidth;
+    const overflow = max > 8;
+    prev.classList.toggle("hidden", !overflow);
+    next.classList.toggle("hidden", !overflow);
+    prev.disabled = row.scrollLeft <= 2;
+    next.disabled = row.scrollLeft >= max - 2;
+  }
+
+  function scrollTeams(dir) {
+    const row = $("team-chips");
+    if (!row) return;
+    row.scrollBy({ left: dir * Math.max(180, Math.round(row.clientWidth * 0.75)), behavior: "smooth" });
   }
 
   function ringSvg(pct, stroke) {
@@ -292,7 +320,7 @@
     const dots = pts.map((p, i) => `<circle class="bar-col" data-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#1c1c1e" stroke="#30d158" stroke-width="2" />`).join("");
 
     $("hero-chart").innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:460px;height:152px;display:block;">
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:152px;display:block;">
         <defs>
           <linearGradient id="heroGreenArea" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#30d158" stop-opacity="0.18" />
@@ -558,7 +586,7 @@
       }).join("");
 
       $("emp-mini-label").textContent = `${state.selectedAuthor} 일자별 등록 추이 (총 ${authorRowsAllDates.length}건 · 클릭하여 일자 필터)`;
-      $("emp-mini-chart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:68px;display:block;">${bars}</svg>`;
+      $("emp-mini-chart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:100%;height:68px;display:block;">${bars}</svg>`;
       $("emp-mini-chart-box").classList.remove("hidden");
       $("emp-mini-chart").querySelectorAll(".emp-mini-bar").forEach((g) => {
         g.addEventListener("click", () => {
@@ -732,6 +760,18 @@
     renderAll();
   });
   $("btn-refresh").addEventListener("click", manualRefresh);
+  $("team-prev").addEventListener("click", () => scrollTeams(-1));
+  $("team-next").addEventListener("click", () => scrollTeams(1));
+  $("team-chips").addEventListener("scroll", syncTeamNav, { passive: true });
+  $("team-chips").addEventListener("wheel", (e) => {
+    const row = $("team-chips");
+    if (row.scrollWidth <= row.clientWidth + 8) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      row.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, { passive: false });
+  window.addEventListener("resize", syncTeamNav);
   $("btn-csv").addEventListener("click", exportCsv);
   $("m-close").addEventListener("click", () => $("modal").classList.add("hidden"));
   $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) $("modal").classList.add("hidden"); });

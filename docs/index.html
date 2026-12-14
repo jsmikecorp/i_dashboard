@@ -13,7 +13,7 @@
   <link rel="icon" href="apple-touch-icon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261214-ui" />
   <style>
     body.gate-on > :not(#gate) { display: none !important; }
     #gate[hidden] { display: none !important; }
@@ -60,7 +60,11 @@
           <button type="button" id="btn-csv" class="chip chip-sm">CSV 저장</button>
         </div>
       </div>
-      <div class="chips-row" id="team-chips" role="tablist" aria-label="소속 팀 선택"></div>
+      <div class="team-scroller">
+        <button type="button" id="team-prev" class="chip-nav hidden" aria-label="이전 팀">‹</button>
+        <div class="chips-row" id="team-chips" role="tablist" aria-label="소속 팀 선택"></div>
+        <button type="button" id="team-next" class="chip-nav hidden" aria-label="다음 팀">›</button>
+      </div>
       <div class="chips-row chips-row-sub">
         <button type="button" class="chip chip-mini period-chip on" data-period="all">전체 기간</button>
         <button type="button" class="chip chip-mini period-chip" data-period="7d">최근 7일</button>
@@ -181,6 +185,6 @@
     </div>
   </div>
   <div id="toast" class="toast hidden"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261214-ui"></script>
 </body>
 </html>

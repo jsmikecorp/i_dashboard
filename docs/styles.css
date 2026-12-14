@@ -44,6 +44,7 @@ html, body {
   max-width: 1120px;
   margin: 0 auto;
   padding: calc(14px + env(safe-area-inset-top)) 16px 12px;
+  min-width: 0;
 }
 
 .header-top {
@@ -78,6 +79,47 @@ html, body {
   gap: 7px;
 }
 
+.team-scroller {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 11px;
+  min-width: 0;
+}
+.team-scroller .chips-row {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 0;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+  padding-bottom: 6px;
+}
+.team-scroller .chips-row::-webkit-scrollbar {
+  display: block;
+  height: 5px;
+}
+.team-scroller .chips-row::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.38);
+  border-radius: 99px;
+}
+.chip-nav {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--card);
+  color: var(--tx);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.chip-nav:hover { border-color: rgba(255, 255, 255, 0.35); }
+.chip-nav:disabled { opacity: 0.28; cursor: default; }
+
 .chips-row {
   display: flex;
   align-items: center;
@@ -88,7 +130,12 @@ html, body {
   scrollbar-width: none;
 }
 .chips-row::-webkit-scrollbar { display: none; }
-.chips-row-sub { margin-top: 8px; }
+.chips-row-sub {
+  margin-top: 8px;
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: 7px;
+}
 
 .chip {
   flex: none;
@@ -157,6 +204,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 .ios-card {
@@ -164,6 +212,8 @@ html, body {
   border: 1px solid var(--line);
   border-radius: 16px;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ios-card-clickable { cursor: pointer; }
@@ -239,8 +289,16 @@ html, body {
   cursor: pointer;
   padding: 0;
 }
-.chart-scroll { width: 100%; overflow-x: auto; scrollbar-width: none; }
-.chart-scroll::-webkit-scrollbar { display: none; }
+.chart-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+.chart-scroll::-webkit-scrollbar { height: 5px; }
+.chart-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.35); border-radius: 99px; }
 .bar-col { cursor: pointer; }
 .bar-col:hover rect { opacity: 0.84; }
 
@@ -278,9 +336,13 @@ html, body {
 
 .heatmap-scroll {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   max-height: 360px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
 }
 
 .heat-table {
@@ -300,7 +362,16 @@ html, body {
   background: var(--card);
   z-index: 2;
 }
-.heat-table th.hm-name-col { text-align: left; padding-left: 6px; min-width: 140px; }
+.heat-table th.hm-name-col {
+  text-align: left;
+  padding-left: 6px;
+  min-width: 108px;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  background: var(--card);
+}
 .heat-table th.hm-total-col { text-align: right; padding-right: 6px; width: 58px; }
 .heat-table th.hm-date-active { color: var(--green); }
 
@@ -314,6 +385,10 @@ html, body {
   color: var(--tx);
   padding: 4px 6px;
   white-space: nowrap;
+  position: sticky;
+  left: 0;
+  background: var(--card);
+  z-index: 1;
 }
 .hm-dept-mini {
   font-size: 11px;
@@ -356,9 +431,11 @@ html, body {
 /* Main Drilldown 2-Column Grid */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 5fr 7fr;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 16px;
   align-items: start;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .col-head {
@@ -382,7 +459,7 @@ html, body {
   gap: 10px;
 }
 .ec-left { min-width: 0; }
-.ec-name-row { display: flex; align-items: center; gap: 7px; }
+.ec-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
 .ec-name { font-size: 16px; font-weight: 700; color: var(--tx); }
 .ec-dept {
   font-size: 11.5px;
@@ -472,6 +549,8 @@ html, body {
 
 .search-pill {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   height: 36px;
   padding: 0 14px;
   border-radius: 999px;
@@ -511,7 +590,7 @@ html, body {
 }
 .date-divider .d-label { font-weight: 700; color: var(--blue); }
 .date-divider .d-cnt { color: var(--sub); }
-.date-divider .d-line { flex: 1; height: 1px; background: var(--line); }
+.date-divider .d-line { flex: 1; min-width: 0; height: 1px; background: var(--line); }
 
 .apt-item {
   padding: 12px 14px;
@@ -557,7 +636,8 @@ html, body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 400px;
+  max-width: 100%;
+  min-width: 0;
 }
 .apt-plan {
   margin-top: 6px;
@@ -566,9 +646,12 @@ html, body {
   background: rgba(255, 255, 255, 0.04);
   padding: 5px 8px;
   border-radius: 8px;
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 .folder-pill {
   padding: 4px 10px;
@@ -679,7 +762,7 @@ html, body {
   gap: 10px;
   font-size: 12.5px;
 }
-.m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.m-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .m-box { padding: 11px 12px; border-radius: 12px; background: rgba(44, 44, 46, 0.75); }
 .m-label { font-size: 11.5px; color: var(--sub); }
 .m-val { margin-top: 3px; color: var(--tx); font-weight: 500; white-space: pre-wrap; word-break: break-word; }
@@ -708,8 +791,25 @@ html, body {
 }
 
 @media (max-width: 900px) {
-  .dashboard-grid { grid-template-columns: 1fr; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
   .sticky-panel { position: static; }
   .visited-list { max-height: none; }
   .apt-addr { max-width: 100%; }
+  .hero-card, .heatmap-card, .visited-shell, .emp-card, .apt-item { min-width: 0; }
+}
+
+@media (max-width: 640px) {
+  .ios-header { position: static; }
+  .header-inner { padding: 12px 12px 10px; }
+  .ios-header h1 { font-size: 22px; }
+  .hero-card { padding: 16px; }
+  .heatmap-card { padding: 14px; }
+  .container { padding: 12px; gap: 12px; }
+  .hero-num { font-size: 34px; }
+  .hero-rings { width: 100%; justify-content: space-between; gap: 8px; }
+  .ring-sep { display: none; }
+  .header-btns { flex-wrap: wrap; }
+  .m-grid { grid-template-columns: minmax(0, 1fr); }
+  .visited-head h2 { font-size: 16px; }
+  .chip-nav { width: 28px; height: 28px; }
 }
