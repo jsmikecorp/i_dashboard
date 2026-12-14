@@ -6,23 +6,23 @@
     "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1kxMS1_UzlhUXqFpGwjqpTnQt9tbEn0eR9BaUmDelfVo/edit",
     "sheet_name": "단지",
     "fetch_mode": "csv_file",
-    "synced_at_kst": "2026-12-14 08:08:12",
-    "synced_at_iso": "2026-12-14T08:08:12.411465+09:00",
+    "synced_at_kst": "2026-12-14 09:44:22",
+    "synced_at_iso": "2026-12-14T09:44:22.433951+09:00",
     "next_refresh_kst": "2026-12-15 08:00:00",
     "next_refresh_iso": "2026-12-15T08:00:00+09:00",
     "schedule_label": "매일 오전 08:00 정각 (KST)",
     "timezone": "Asia/Seoul",
-    "total_records": 97,
-    "unique_apartments": 52
+    "total_records": 99,
+    "unique_apartments": 54
   },
   "directory": {
     "source_file": "코드용_임직원연락처_20260106.xlsx",
     "primary_sheet": "영업본부 (2)",
-    "sales_total_employees": 52,
+    "sales_total_employees": 55,
     "sales_departments": [
       {
         "department": "법인영업1팀",
-        "headcount": 6
+        "headcount": 8
       },
       {
         "department": "법인영업2팀",
@@ -41,11 +41,11 @@
         "headcount": 6
       },
       {
-        "department": "영업기획팀",
-        "headcount": 4
+        "department": "채널영업팀",
+        "headcount": 5
       },
       {
-        "department": "채널영업팀",
+        "department": "영업기획팀",
         "headcount": 4
       },
       {
@@ -77,6 +77,14 @@
       {
         "name": "한상윤",
         "department": "대구지사"
+      },
+      {
+        "name": "김남훈",
+        "department": "법인영업1팀"
+      },
+      {
+        "name": "김상현",
+        "department": "법인영업1팀"
       },
       {
         "name": "김영진",
@@ -235,6 +243,10 @@
         "department": "채널영업팀"
       },
       {
+        "name": "김경원",
+        "department": "채널영업팀"
+      },
+      {
         "name": "배문재",
         "department": "채널영업팀"
       },
@@ -282,14 +294,62 @@
   },
   "records": [
     {
+      "id": 100,
+      "survey_date": "2026-12-14",
+      "survey_time": "08:29:40",
+      "saved_at": "2026-12-14 08:29:40",
+      "updated_at": "2026-12-14 08:29:40",
+      "author": "김정중",
+      "department": "호남지사",
+      "department_source": "영업본부 (2)",
+      "apartment_name": "운남주공7단지",
+      "apartment_code": "A50678109",
+      "apartment_key": "A50678109",
+      "address": "광주광역시 광산구 목련로153번길 56 / 전남광주통합특별시 광산구 운남동 794-3 운남주공7단지",
+      "region": "광주",
+      "households": 1673,
+      "drive_link": "https://drive.google.com/drive/folders/1hnD5GLGtfx6qX4GIWgBRBgz84oGbDzft",
+      "note": "",
+      "replacement_plan": "관리사무소 언급없음(지극히 비협조적임)",
+      "cctv_vendor": "한화",
+      "parking_vendor": "",
+      "is_test": false,
+      "duplicate_count": 1,
+      "is_latest_for_apartment": true
+    },
+    {
+      "id": 99,
+      "survey_date": "2026-12-14",
+      "survey_time": "08:09:54",
+      "saved_at": "2026-12-14 08:09:54",
+      "updated_at": "2026-12-14 08:10:58",
+      "author": "김정중",
+      "department": "호남지사",
+      "department_source": "영업본부 (2)",
+      "apartment_name": "운남주공4단지",
+      "apartment_code": "A50681808",
+      "apartment_key": "A50681808",
+      "address": "광주광역시 광산구 목련로273번안길 30 / 전남광주통합특별시 광산구 운남동 771-1 운남주공4단지",
+      "region": "광주",
+      "households": 1511,
+      "drive_link": "https://drive.google.com/drive/folders/1_NEeFHj0s53iEtM9pxg0khI2Gl3bZQX_",
+      "note": "",
+      "replacement_plan": "관리사무소측 업급없음\n이카플러그 2대씩 3개소(계량기 수치 확인불가)",
+      "cctv_vendor": "JWC",
+      "parking_vendor": "",
+      "is_test": false,
+      "duplicate_count": 1,
+      "is_latest_for_apartment": true
+    },
+    {
       "id": 98,
       "survey_date": "2026-12-14",
       "survey_time": "07:53:42",
       "saved_at": "2026-12-14 07:53:42",
       "updated_at": "2026-12-14 07:55:05",
-      "author": "운남삼성",
-      "department": "미지정",
-      "department_source": "미지정",
+      "author": "김정중",
+      "department": "호남지사",
+      "department_source": "영업본부 (2)",
       "apartment_name": "운남삼성",
       "apartment_code": "A50681610",
       "apartment_key": "A50681610",
