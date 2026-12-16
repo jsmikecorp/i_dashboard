@@ -16,10 +16,14 @@
     "unique_apartments": 71
   },
   "directory": {
-    "source_file": "코드용_임직원연락처_20260106.xlsx",
-    "primary_sheet": "영업본부 (2)",
-    "sales_total_employees": 52,
+    "source_file": "임직원 현황_그록.xlsx",
+    "primary_sheet": "부서이름",
+    "sales_total_employees": 53,
     "sales_departments": [
+      {
+        "department": "영업지원팀",
+        "headcount": 9
+      },
       {
         "department": "법인영업1팀",
         "headcount": 6
@@ -30,10 +34,6 @@
       },
       {
         "department": "부산지사",
-        "headcount": 6
-      },
-      {
-        "department": "영업지원팀",
         "headcount": 6
       },
       {
@@ -58,10 +58,6 @@
       },
       {
         "department": "대구지사",
-        "headcount": 2
-      },
-      {
-        "department": "영업지원TF",
         "headcount": 2
       },
       {
@@ -167,15 +163,11 @@
         "department": "영업기획팀"
       },
       {
-        "name": "이연희",
-        "department": "영업지원TF"
-      },
-      {
-        "name": "최윤미",
-        "department": "영업지원TF"
-      },
-      {
         "name": "김기태",
+        "department": "영업지원팀"
+      },
+      {
+        "name": "김아라",
         "department": "영업지원팀"
       },
       {
@@ -184,6 +176,10 @@
       },
       {
         "name": "박근식",
+        "department": "영업지원팀"
+      },
+      {
+        "name": "이연희",
         "department": "영업지원팀"
       },
       {
@@ -196,6 +192,10 @@
       },
       {
         "name": "이희정",
+        "department": "영업지원팀"
+      },
+      {
+        "name": "최윤미",
         "department": "영업지원팀"
       },
       {
